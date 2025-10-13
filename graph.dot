@@ -1,0 +1,79 @@
+digraph CFG {
+  rankdir=TB;                      // top → bottom
+  fontsize=10;
+  nodesep=0.45; ranksep=0.6;
+  node [fontname="Helvetica", fontsize=10];
+
+  // Entry / checks / decisions / actions
+  ENTRY       [shape=ellipse, label="ENTRY"];
+  W_CHECK     [shape=diamond, label="Check weight bounds\n(weight < 0.1) / (weight > 10)"];
+  D_CHECK     [shape=diamond, label="Check destination bounds\n(dest < 1) / (dest > 1000)"];
+
+  W_LT1       [shape=diamond, label="weight < 1?"];
+  W_LT5       [shape=diamond, label="weight < 5?"];
+
+  // Weight < 1 branch returns
+  D1_30       [shape=diamond, label="dest <= 30?"];
+  D1_100      [shape=diamond, label="dest <= 100?"];
+  RET_10      [shape=box, label="return 10"];
+  RET_20      [shape=box, label="return 20"];
+  RET_30      [shape=box, label="return 30"];
+
+  // 1 <= weight < 5 branch returns
+  D2_30       [shape=diamond, label="dest <= 30?"];
+  D2_100      [shape=diamond, label="dest <= 100?"];
+  RET_25      [shape=box, label="return 25"];
+  RET_35      [shape=box, label="return 35"];
+  RET_45      [shape=box, label="return 45"];
+
+  // 5 <= weight <= 10 branch returns
+  D3_30       [shape=diamond, label="dest <= 30?"];
+  D3_100      [shape=diamond, label="dest <= 100?"];
+  RET_40      [shape=box, label="return 40"];
+  RET_50      [shape=box, label="return 50"];
+  RET_60      [shape=box, label="return 60"];
+
+  THROW_W_LOW [shape=octagon, label="THROW\n(weight < 0.1)", fontsize=8, margin="0.05,0.03", width=0.6, height=0.35];
+  THROW_W_HIGH[shape=octagon, label="THROW\n(weight > 10)", fontsize=8, margin="0.05,0.03", width=0.6, height=0.35];
+  THROW_D_LOW [shape=octagon, label="THROW\n(dest < 1)", fontsize=8, margin="0.05,0.03", width=0.6, height=0.35];
+  THROW_D_HIGH[shape=octagon, label="THROW\n(dest > 1000)", fontsize=8, margin="0.05,0.03", width=0.6, height=0.35];
+
+  // Edges & conditions
+  ENTRY -> W_CHECK;
+
+  W_CHECK -> THROW_W_LOW  [label="weight < 0.1"];
+  W_CHECK -> THROW_W_HIGH [label="weight > 10"];
+  W_CHECK -> D_CHECK      [label="0.1 ≤ weight ≤ 10"];
+
+  D_CHECK -> THROW_D_LOW  [label="dest < 1"];
+  D_CHECK -> THROW_D_HIGH [label="dest > 1000"];
+  D_CHECK -> W_LT1        [label="1 ≤ dest ≤ 1000"];
+
+  // weight classes
+  W_LT1 -> D1_30          [label="yes"];
+  W_LT1 -> W_LT5          [label="no"];
+
+  W_LT5 -> D2_30          [label="yes"];   // 1 ≤ w < 5
+  W_LT5 -> D3_30          [label="no"];    // 5 ≤ w ≤ 10
+
+  // dest branches for weight < 1
+  D1_30  -> RET_10        [label="yes"];
+  D1_30  -> D1_100        [label="no"];
+  D1_100 -> RET_20        [label="yes"];
+  D1_100 -> RET_30        [label="no"];
+
+  // dest branches for 1 <= weight < 5
+  D2_30  -> RET_25        [label="yes"];
+  D2_30  -> D2_100        [label="no"];
+  D2_100 -> RET_35        [label="yes"];
+  D2_100 -> RET_45        [label="no"];
+
+  // dest branches for 5 <= weight <= 10
+  D3_30  -> RET_40        [label="yes"];
+  D3_30  -> D3_100        [label="no"];
+  D3_100 -> RET_50        [label="yes"];
+  D3_100 -> RET_60        [label="no"];
+
+  { rank = sink; RET_10; RET_20; RET_30; RET_25; RET_35; RET_45; RET_40; RET_50; RET_60; }
+  { rank = same; THROW_W_LOW; THROW_W_HIGH; THROW_D_LOW; THROW_D_HIGH; }
+}
