@@ -153,5 +153,25 @@ public class Btoan {
         System.out.println("Decision Table");
         calculator.runTestCases(testCases_decisionTable);
 
+
+        List<TestCase> testCases_C2_paths = Arrays.asList(
+            new TestCase(0.05,  10,  Double.NaN), // P1: weight < 0.1 -> throw
+            new TestCase(11.0,  10,  Double.NaN), // P2: weight > 10 -> throw
+            new TestCase(2.0,   0,   Double.NaN), // P3: dest < 1 -> throw
+            new TestCase(2.0,   1001,Double.NaN), // P4: dest > 1000 -> throw
+
+            new TestCase(0.5,   10,  10.0), // P5: 0.1≤w<1, dest≤30 -> 10
+            new TestCase(0.5,   50,  20.0), // P6: 0.1≤w<1, 31..100 -> 20
+            new TestCase(0.5,   150, 30.0), // P7: 0.1≤w<1, >100 -> 30
+
+            new TestCase(2.5,   10,  25.0), // P8: 1≤w<5, dest≤30 -> 25
+            new TestCase(2.5,   50,  35.0), // P9: 1≤w<5, 31..100 -> 35
+            new TestCase(2.5,   150, 45.0), // P10: 1≤w<5, >100 -> 45
+
+            new TestCase(5.0,   10,  40.0), // P11: 5≤w≤10, dest≤30 -> 40
+            new TestCase(9.9,   50,  50.0), // P12: 5≤w≤10, 31..100 -> 50
+            new TestCase(10.0,  500, 60.0)  // P13: 5≤w≤10, >100 -> 60
+        );
+        calculator.runTestCases(testCases_C2_paths);
     }
 }
