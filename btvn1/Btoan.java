@@ -173,5 +173,19 @@ public class Btoan {
             new TestCase(10.0,  500, 60.0)  // P13: 5≤w≤10, >100 -> 60
         );
         calculator.runTestCases(testCases_C2_paths);
+
+        List<TestCase> testCases_all_use_coverage = Arrays.asList(
+            new TestCase(0,  30,  Double.NaN), 
+            new TestCase(0.8,  30,  10), 
+            new TestCase(2.0,   20,   25), 
+            new TestCase(1.0,   0,Double.NaN), 
+            new TestCase(0.8,   30,  10.0),
+            new TestCase(0.8,   50,  20.0), 
+            new TestCase(2.0,   20,  25.0), 
+            new TestCase(2.0,   90,  35.0), 
+            new TestCase(6.0,   20, 40.0), 
+            new TestCase(6.0,   50,  50.0)
+        );
+        calculator.runTestCases(testCases_all_use_coverage);
     }
 }
